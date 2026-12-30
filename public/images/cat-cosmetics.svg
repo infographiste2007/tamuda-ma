@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7F0"/>
+      <stop offset="100%" stop-color="#EDE1CE"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2BE79"/>
+      <stop offset="50%" stop-color="#B87D2E"/>
+      <stop offset="100%" stop-color="#704210"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D06B5B"/>
+      <stop offset="100%" stop-color="#8F3426"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#cbg)"/>
+  <!-- Marble podium -->
+  <rect x="70" y="420" width="660" height="110" rx="18" fill="#FFFDF9" stroke="#E3D7C5" stroke-width="2"/>
+  <path d="M70 462 Q240 442 400 466 T730 456" stroke="#C69749" stroke-opacity="0.22" stroke-width="3" fill="none"/>
+  <!-- Arch halo -->
+  <path d="M180 420 V220 C180 120 278 60 400 60 C522 60 620 120 620 220 V420" fill="#0E4D3B" fill-opacity="0.06" stroke="#C69749" stroke-width="2" stroke-opacity="0.4"/>
+  <!-- Large amber argan bottle -->
+  <g transform="translate(275,115)">
+    <rect x="44" y="0" width="52" height="58" rx="6" fill="#0E4D3B"/>
+    <rect x="38" y="46" width="64" height="16" rx="4" fill="#C69749"/>
+    <rect x="8" y="72" width="124" height="238" rx="28" fill="url(#amber)"/>
+    <rect x="22" y="138" width="96" height="110" rx="8" fill="#FBF7F0" stroke="#C69749" stroke-width="2"/>
+    <path d="M70 156 L84 188 L70 220 L56 188 Z" fill="#0E4D3B" fill-opacity="0.88"/>
+    <circle cx="70" cy="188" r="7" fill="#C69749"/>
+    <rect x="24" y="90" width="18" height="175" rx="9" fill="#FFFDF9" fill-opacity="0.22"/>
+  </g>
+  <!-- Terracotta ghassoul jar -->
+  <g transform="translate(465,258)">
+    <rect x="12" y="0" width="116" height="30" rx="10" fill="#0E4D3B"/>
+    <rect x="4" y="28" width="132" height="134" rx="24" fill="url(#clay)"/>
+    <rect x="22" y="64" width="96" height="62" rx="8" fill="#FBF7F0"/>
+    <path d="M40 95 H100" stroke="#C69749" stroke-width="3"/>
+    <circle cx="70" cy="95" r="9" fill="#B84A39"/>
+  </g>
+  <!-- Smaller rose water bottle -->
+  <g transform="translate(150,235)">
+    <rect x="32" y="0" width="32" height="44" rx="6" fill="#C69749"/>
+    <rect x="6" y="48" width="84" height="138" rx="22" fill="#0E4D3B"/>
+    <rect x="18" y="88" width="60" height="66" rx="6" fill="#FBF7F0"/>
+    <circle cx="48" cy="121" r="12" fill="#B84A39" fill-opacity="0.85"/>
+    <circle cx="48" cy="121" r="4" fill="#E2BE79"/>
+  </g>
+  <!-- Decorative golden drop & botanical leaves -->
+  <path d="M620 175 C648 212 652 246 620 264 C588 246 592 212 620 175 Z" fill="#C69749" fill-opacity="0.82"/>
+  <path d="M120 155 Q165 130 185 182 Q142 198 120 155 Z" fill="#0E4D3B" fill-opacity="0.55"/>
+  <path d="M645 360 Q685 330 715 372 Q676 396 645 360 Z" fill="#0E4D3B" fill-opacity="0.55"/>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EADF"/>
+      <stop offset="100%" stop-color="#E3D4BE"/>
+    </linearGradient>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#176B53"/>
+      <stop offset="100%" stop-color="#083327"/>
+    </linearGradient>
+    <linearGradient id="ter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D06B5B"/>
+      <stop offset="100%" stop-color="#8F3426"/>
+    </linearGradient>
+    <linearGradient id="br" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2BE79"/>
+      <stop offset="100%" stop-color="#9E7430"/>
+    </linearGradient>
+    <linearGradient id="maj" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B6CE2"/>
+      <stop offset="100%" stop-color="#12378F"/>
+    </linearGradient>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 12 L12 0 L24 12 L12 24 Z" fill="none" stroke="#FBF7F0" stroke-opacity="0.22" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="2.2" fill="#FBF7F0" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle arch backdrop -->
+  <path d="M120 600 V240 C120 110 245 40 400 40 C555 40 680 110 680 240 V600 Z" fill="#FBF7F0" fill-opacity="0.7" stroke="#C69749" stroke-width="2" stroke-opacity="0.45"/>
+  <!-- Rolled fabric bolts & draped Atlas rug composition -->
+  <g transform="translate(80,150)">
+    <!-- Rug panel -->
+    <rect x="0" y="210" width="640" height="190" rx="16" fill="#0E4D3B"/>
+    <rect x="0" y="210" width="640" height="190" rx="16" fill="url(#weave)"/>
+    <g stroke="#C69749" stroke-width="4" fill="none">
+      <polygon points="100,305 160,245 220,305 160,365"/>
+      <polygon points="260,305 320,245 380,305 320,365"/>
+      <polygon points="420,305 480,245 540,305 480,365"/>
+    </g>
+    <g fill="#B84A39">
+      <polygon points="160,275 190,305 160,335 130,305"/>
+      <polygon points="320,275 350,305 320,335 290,305"/>
+      <polygon points="480,275 510,305 480,335 450,305"/>
+    </g>
+    <g fill="#FBF7F0">
+      <circle cx="160" cy="305" r="8"/>
+      <circle cx="320" cy="305" r="8"/>
+      <circle cx="480" cy="305" r="8"/>
+    </g>
+    <!-- Stacked linen & sabra rolls -->
+    <rect x="40" y="130" width="240" height="72" rx="36" fill="url(#ter)"/>
+    <ellipse cx="246" cy="166" rx="22" ry="34" fill="#FBF7F0" fill-opacity="0.28" stroke="#E2BE79" stroke-width="2"/>
+    <rect x="190" y="68" width="270" height="70" rx="35" fill="url(#em)"/>
+    <ellipse cx="426" cy="103" rx="22" ry="33" fill="#FBF7F0" fill-opacity="0.22" stroke="#C69749" stroke-width="2"/>
+    <rect x="330" y="136" width="260" height="66" rx="33" fill="url(#br)"/>
+    <ellipse cx="556" cy="169" rx="20" ry="31" fill="#FBF7F0" fill-opacity="0.3" stroke="#8F3426" stroke-width="1.5"/>
+    <rect x="275" y="10" width="200" height="58" rx="29" fill="url(#maj)"/>
+    <ellipse cx="445" cy="39" rx="18" ry="27" fill="#FBF7F0" fill-opacity="0.25" stroke="#E2BE79" stroke-width="1.5"/>
+  </g>
+  <!-- Bottom atlas fringe -->
+  <path d="M0 572 H800" stroke="#C69749" stroke-width="6"/>
+  <path d="M0 584 H800" stroke="#B84A39" stroke-width="4" stroke-dasharray="14 10"/>
+</svg>

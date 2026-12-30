@@ -1,0 +1,324 @@
+// Tamuda.ma — Scalable PostgreSQL Schema (designed for 100,000+ sellers/buyers & millions of orders)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  BUYER
+  SELLER
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PaymentMode {
+  CASH
+  INSTALLMENT
+  SAMPLE
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum InstallmentStatus {
+  PAID
+  DUE
+  UPCOMING
+  OVERDUE
+}
+
+enum RfqStatus {
+  OPEN
+  QUOTED
+  AWARDED
+  CLOSED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  role         UserRole
+  fullName     String
+  email        String    @unique
+  phone        String    @unique
+  passwordHash String
+  city         String
+  isVerified   Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sellerProfile SellerProfile?
+  buyerProfile  BuyerProfile?
+  otpCodes      OtpCode[]
+  buyerOrders   Order[]        @relation("BuyerOrders")
+  rfqs          RfqRequest[]
+  reviews       Review[]
+
+  @@index([role, createdAt])
+}
+
+model OtpCode {
+  id        String   @id @default(cuid())
+  userId    String?
+  target    String   // email or phone
+  codeHash  String
+  purpose   String   // verify_email, verify_phone, reset_password
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([target, purpose, expiresAt])
+}
+
+model SellerProfile {
+  id                 String             @id @default(cuid())
+  userId             String             @unique
+  companyNameJson    Json               // { ar, fr, tzm, en, es }
+  rcNumber           String             @unique
+  iceNumber          String             @unique
+  cinNumber          String
+  rcDocUrl           String?
+  cinDocUrl          String?
+  verificationStatus VerificationStatus @default(PENDING)
+  madeInMorocco      Boolean            @default(true)
+  exportReady        Boolean            @default(false)
+  city               String
+  region             String
+  rating             Float              @default(0)
+  reviewCount        Int                @default(0)
+  walletBalanceMad   Decimal            @default(0) @db.Decimal(14, 2)
+  pendingPayoutMad   Decimal            @default(0) @db.Decimal(14, 2)
+  createdAt          DateTime           @default(now())
+
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products           Product[]
+  orders             Order[]             @relation("SellerOrders")
+  quotes             RfqQuote[]
+  walletTransactions WalletTransaction[]
+
+  @@index([verificationStatus, city])
+}
+
+model BuyerProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  companyName String?
+  iceNumber   String?
+  creditLimit Decimal  @default(50000) @db.Decimal(14, 2)
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  nameJson  Json      // multi-language CMS
+  descJson  Json
+  imageUrl  String
+  products  Product[]
+}
+
+model Product {
+  id                 String   @id @default(cuid())
+  slug               String   @unique
+  sku                String   @unique
+  sellerId           String
+  categoryId         String
+  moq                Int
+  stock              Int
+  leadTimeDays       Int
+  samplePriceMad     Decimal  @db.Decimal(12, 2)
+  madeInMorocco      Boolean  @default(true)
+  featured           Boolean  @default(false)
+  originCity         String
+  installmentEnabled Boolean  @default(false)
+  minInstallmentMad  Decimal  @default(10000) @db.Decimal(12, 2)
+  downPaymentPct     Int      @default(30)
+  allowedMonths      Int[]
+  status             String   @default("active")
+  rating             Float    @default(0)
+  soldCount          Int      @default(0)
+  createdAt          DateTime @default(now())
+
+  seller       SellerProfile        @relation(fields: [sellerId], references: [id])
+  category     Category             @relation(fields: [categoryId], references: [id])
+  translations ProductTranslation[]
+  priceTiers   PriceTier[]
+  orderItems   OrderItem[]
+  reviews      Review[]
+
+  @@index([categoryId, status, featured])
+  @@index([sellerId, status])
+}
+
+model ProductTranslation {
+  id        String  @id @default(cuid())
+  productId String
+  locale    String  // ar, fr, tzm, en, es
+  name      String
+  shortDesc String
+  fullDesc  String
+  unitLabel String
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, locale])
+  @@index([locale, name])
+}
+
+model PriceTier {
+  id           String  @id @default(cuid())
+  productId    String
+  minQty       Int
+  maxQty       Int?
+  unitPriceMad Decimal @db.Decimal(12, 2)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, minQty])
+}
+
+model RfqRequest {
+  id                   String    @id @default(cuid())
+  buyerId              String
+  title                String
+  categorySlug         String
+  quantity             Int
+  targetPriceMad       Decimal   @db.Decimal(12, 2)
+  deliveryCity         String
+  installmentRequested Boolean   @default(false)
+  details              String
+  status               RfqStatus @default(OPEN)
+  createdAt            DateTime  @default(now())
+
+  buyer  User       @relation(fields: [buyerId], references: [id])
+  quotes RfqQuote[]
+
+  @@index([status, categorySlug, createdAt])
+}
+
+model RfqQuote {
+  id                 String   @id @default(cuid())
+  rfqId              String
+  sellerId           String
+  unitPriceMad       Decimal  @db.Decimal(12, 2)
+  leadTimeDays       Int
+  installmentOffered Boolean  @default(false)
+  message            String
+  createdAt          DateTime @default(now())
+
+  rfq    RfqRequest    @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  seller SellerProfile @relation(fields: [sellerId], references: [id])
+}
+
+model Order {
+  id                String      @id @default(cuid())
+  orderNumber       String      @unique
+  buyerId           String
+  sellerId          String
+  subtotalMad       Decimal     @db.Decimal(14, 2)
+  shippingMad       Decimal     @db.Decimal(12, 2)
+  totalMad          Decimal     @db.Decimal(14, 2)
+  paymentMode       PaymentMode
+  downPaymentMad    Decimal     @default(0) @db.Decimal(14, 2)
+  installmentMonths Int         @default(0)
+  status            OrderStatus @default(PENDING)
+  trackingCode      String?
+  deliveryCity      String
+  createdAt         DateTime    @default(now())
+
+  buyer        User               @relation("BuyerOrders", fields: [buyerId], references: [id])
+  seller       SellerProfile      @relation("SellerOrders", fields: [sellerId], references: [id])
+  items        OrderItem[]
+  installments InstallmentEntry[]
+  payments     Payment[]
+
+  @@index([buyerId, createdAt])
+  @@index([sellerId, status, createdAt])
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  productId    String
+  quantity     Int
+  unitPriceMad Decimal @db.Decimal(12, 2)
+  totalMad     Decimal @db.Decimal(14, 2)
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model InstallmentEntry {
+  id        String            @id @default(cuid())
+  orderId   String
+  idx       Int
+  dueDate   DateTime
+  amountMad Decimal           @db.Decimal(12, 2)
+  status    InstallmentStatus @default(UPCOMING)
+  paidAt    DateTime?
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status, dueDate])
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  orderId   String
+  provider  String   // CMI, BankTransfer, Escrow
+  amountMad Decimal  @db.Decimal(14, 2)
+  reference String   @unique
+  status    String
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+}
+
+model WalletTransaction {
+  id          String   @id @default(cuid())
+  sellerId    String
+  type        String
+  amountMad   Decimal  @db.Decimal(14, 2)
+  description String
+  reference   String
+  status      String
+  createdAt   DateTime @default(now())
+
+  seller SellerProfile @relation(fields: [sellerId], references: [id])
+
+  @@index([sellerId, createdAt])
+}
+
+model Review {
+  id               String   @id @default(cuid())
+  productId        String
+  sellerId         String
+  buyerId          String
+  rating           Int
+  comment          String
+  verifiedPurchase Boolean  @default(false)
+  createdAt        DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id])
+  buyer   User    @relation(fields: [buyerId], references: [id])
+
+  @@index([productId, rating])
+}
