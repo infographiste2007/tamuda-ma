@@ -398,13 +398,17 @@ export default function HomePage() {
 
                 <div className="mb-4 grid grid-cols-2 gap-2 rounded-xl bg-ivory p-2.5 text-xs">
                   <div>
-                    <span className="block text-[10px] text-cedar-soft">Rating</span>
+                    <span className="block text-[10px] text-cedar-soft">
+                      {locale === "ar" ? "التقييم" : locale === "fr" ? "Note" : locale === "es" ? "Nota" : "Rating"}
+                    </span>
                     <span className="inline-flex items-center gap-1 font-bold text-brass-deep">
                       <Star className="h-3 w-3 fill-brass text-brass" /> {seller.rating} ({seller.reviewCount})
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[10px] text-cedar-soft">Response</span>
+                    <span className="block text-[10px] text-cedar-soft">
+                      {locale === "ar" ? "الاستجابة" : locale === "fr" ? "Réponse" : locale === "es" ? "Respuesta" : "Response"}
+                    </span>
                     <span className="font-bold text-emerald-morocco">{seller.responseRate}%</span>
                   </div>
                 </div>
@@ -419,7 +423,7 @@ export default function HomePage() {
                     {t.contactSeller}
                   </button>
                   <span className="rounded-xl border border-ivory-border px-2.5 py-2 text-[10px] font-bold text-cedar-muted">
-                    {seller.yearsActive}y
+                    {seller.yearsActive} {locale === "ar" ? "س" : locale === "fr" ? "ans" : "y"}
                   </span>
                 </div>
               </div>

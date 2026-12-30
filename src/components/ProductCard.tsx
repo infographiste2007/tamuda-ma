@@ -107,7 +107,10 @@ export function ProductCard({ product }: { product: Product }) {
             <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-emerald-morocco" />
             <span className="truncate">{tLoc(seller?.companyName, locale)}</span>
           </span>
-          <span className="shrink-0 font-bold text-majorelle">{product.priceTiers.length} tiers</span>
+          <span className="shrink-0 font-bold text-majorelle">
+            {product.priceTiers.length}{" "}
+            {locale === "ar" ? "شرائح" : locale === "fr" ? "paliers" : locale === "es" ? "tramos" : locale === "tzm" ? "ⵉⵙⵡⵉⵔⵏ" : "tiers"}
+          </span>
         </div>
       </div>
     </Link>

@@ -211,10 +211,17 @@ export default function BuyerPortalPage() {
                 {locale === "ar" ? "ملخص الطلب والدفع" : "Récapitulatif & Paiement"}
               </h2>
               <div className="mt-4 space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-cedar-muted">Subtotal</span><span className="font-bold">{formatMad(cartSubtotal, locale)}</span></div>
-                <div className="flex justify-between"><span className="text-cedar-muted">Shipping</span><span className="font-bold">{shipping === 0 ? "Free" : formatMad(shipping, locale)}</span></div>
+                <div className="flex justify-between">
+                  <span className="text-cedar-muted">{locale === "ar" ? "المجموع الفرعي" : "Sous-total"}</span>
+                  <span className="font-bold">{formatMad(cartSubtotal, locale)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-cedar-muted">{locale === "ar" ? "الشحن" : "Livraison"}</span>
+                  <span className="font-bold">{shipping === 0 ? (locale === "ar" ? "مجاني" : "Gratuit") : formatMad(shipping, locale)}</span>
+                </div>
                 <div className="flex justify-between border-t border-ivory-border pt-2 text-base font-extrabold text-emerald-deep">
-                  <span>Total</span><span>{formatMad(cartTotal, locale)}</span>
+                  <span>{locale === "ar" ? "الإجمالي" : "Total"}</span>
+                  <span>{formatMad(cartTotal, locale)}</span>
                 </div>
               </div>
 

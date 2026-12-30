@@ -111,12 +111,12 @@ export default function SellerPortalPage() {
   };
 
   const chartBars = [
-    { label: "Jul", val: 48 },
-    { label: "Aug", val: 65 },
-    { label: "Sep", val: 58 },
-    { label: "Oct", val: 82 },
-    { label: "Nov", val: 76 },
-    { label: "Dec", val: 96 },
+    { label: locale === "ar" ? "يوليوز" : "Juil", val: 48, amount: "112k" },
+    { label: locale === "ar" ? "غشت" : "Août", val: 65, amount: "148k" },
+    { label: locale === "ar" ? "شتنبر" : "Sep", val: 58, amount: "136k" },
+    { label: locale === "ar" ? "أكتوبر" : "Oct", val: 82, amount: "194k" },
+    { label: locale === "ar" ? "نونبر" : "Nov", val: 76, amount: "179k" },
+    { label: locale === "ar" ? "دجنبر" : "Déc", val: 96, amount: "229k" },
   ];
 
   const tabs: { id: SellerTab; label: string; icon: React.ReactNode }[] = [
@@ -219,11 +219,12 @@ export default function SellerPortalPage() {
               <h2 className="font-display mb-5 text-lg font-bold text-emerald-morocco">
                 {locale === "ar" ? "نمو مبيعات الجملة (آخر 6 أشهر)" : "Croissance des ventes gros (6 mois)"}
               </h2>
-              <div className="flex h-52 items-end justify-around gap-3 pt-4">
+              <div className="flex h-56 items-end justify-around gap-3 border-b border-ivory-border pb-2 pt-6">
                 {chartBars.map((b) => (
-                  <div key={b.label} className="flex flex-1 flex-col items-center gap-2">
+                  <div key={b.label} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                    <span className="text-[11px] font-bold text-emerald-morocco" dir="ltr">{b.amount}</span>
                     <div
-                      className="w-full max-w-[54px] rounded-t-xl bg-gradient-to-t from-emerald-morocco to-brass transition-all"
+                      className="w-full max-w-[56px] rounded-t-xl bg-gradient-to-t from-emerald-morocco via-emerald-soft to-brass shadow-sm transition-all"
                       style={{ height: `${b.val}%` }}
                     />
                     <span className="text-xs font-bold text-cedar-muted">{b.label}</span>
